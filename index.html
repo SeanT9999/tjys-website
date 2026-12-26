@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>听见有声 — 你的个人有声书，一处安静收听</title>
+  <meta name="description" content="听见有声是一款跨平台个人有声书播放器，支持连接 AudioDown、Audiobookshelf、Emby、LEELAA、TingReader 与本地音频，覆盖 iPhone、iPad、Mac、Apple Watch、Apple TV、Windows 与 Android，支持 iCloud 与 WebDAV 端到端加密同步。" />
+  <link rel="canonical" href="https://tjys.uyued.com/" />
+  <link rel="icon" type="image/png" href="./assets/app.png" />
+  <link rel="apple-touch-icon" href="./assets/app.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="听见有声" />
+  <meta property="og:title" content="听见有声 — 你的个人有声书，一处安静收听" />
+  <meta property="og:description" content="专注长音频的跨平台播放器。统一连接个人音频服务器与本地书库，在 Apple 全家桶、Windows 与 Android 之间无缝续听。" />
+  <meta property="og:url" content="https://tjys.uyued.com/" />
+  <meta property="og:image" content="https://tjys.uyued.com/assets/screens/windows-home.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="./index.html" aria-label="听见有声首页">
+        <img class="brand-icon" src="./assets/app.png" alt="听见有声图标" width="34" height="34" />
+        <span class="brand-wordmark">
+          <span class="brand-name">听见有声</span>
+          <span class="brand-domain">tjys.uyued.com</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#platforms">全端实机</a>
+        <a href="#providers">兼容服务</a>
+        <a href="#craft">长音频特性</a>
+        <a href="#sync">多端同步</a>
+        <a href="./support.html">使用指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色或深色模式" title="切换浅色 / 深色模式">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="#download">获取客户端</a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav class="mobile-drawer-links" aria-label="移动端导航">
+        <a href="#platforms">全端实机</a>
+        <a href="#providers">兼容服务</a>
+        <a href="#craft">长音频特性</a>
+        <a href="#sync">多端同步</a>
+        <a href="./support.html">使用指南</a>
+        <a href="./privacy.html">隐私政策</a>
+        <a href="#download">获取客户端</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero: Editorial Thesis + Signature Smoked-Walnut Acoustic Stage -->
+    <section class="hero">
+      <div class="container container--wide">
+        <div class="hero-header">
+          <div class="hero-eyebrow">
+            <img src="./assets/app.png" alt="" width="22" height="22" />
+            <span>跨平台个人有声书播放器</span>
+          </div>
+
+          <h1 class="hero-title">你的个人有声库，<br /><span class="hero-title-serif">一处安静收听。</span></h1>
+
+          <p class="hero-lead">
+            统一连接 AudioDown、Audiobookshelf、Emby、LEELAA、TingReader 与本地音频。在 iPhone、iPad、Mac、Apple Watch、Apple TV、Windows 与 Android 之间，保持同一套听书直觉与精确到秒的接力进度。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6770381502" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.82 1.14-1.97 1.01-3.11-.98.04-2.17.65-2.87 1.47-.63.72-1.18 1.89-1.03 3.01 1.09.08 2.21-.55 2.89-1.37z"></path>
+              </svg>
+              <span>App Store 下载</span>
+            </a>
+            <a class="btn btn-secondary" href="#download">全平台获取</a>
+            <a class="link-inline" href="./support.html">服务器连接指南 ›</a>
+          </div>
+
+          <div class="hero-platforms" aria-label="支持平台">
+            <span>iPhone &amp; iPad</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>macOS</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Apple Watch</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Apple TV</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Windows</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Android</span>
+          </div>
+        </div>
+
+        <!-- Signature Acoustic Showcase Stage -->
+        <div class="acoustic-stage" aria-label="听见有声多设备实机画面与互动播控体验">
+          <div class="stage-top-meta">
+            <div class="stage-live-badge">
+              <span class="stage-live-dot" aria-hidden="true"></span>
+              <span id="stage-sync-status">进度已对齐 · iCloud + WebDAV v1</span>
+            </div>
+            <div class="stage-continuity-pills" role="group" aria-label="模拟切换当前收听接力设备">
+              <button type="button" class="handoff-pill" data-handoff="Mac / Windows" aria-pressed="true">桌面端</button>
+              <button type="button" class="handoff-pill" data-handoff="iPhone · CarPlay" aria-pressed="false">iPhone</button>
+              <button type="button" class="handoff-pill" data-handoff="Apple Watch" aria-pressed="false">Watch</button>
+              <button type="button" class="handoff-pill" data-handoff="Apple TV 4K" aria-pressed="false">TV</button>
+            </div>
+          </div>
+
+          <div class="stage-devices">
+            <div class="stage-desktop">
+              <div class="window-chrome" aria-hidden="true">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <span class="window-title">听见有声 · 经典有声库</span>
+                <span style="width:42px;"></span>
+              </div>
+              <img
+                src="./assets/screens/windows-home.png"
+                alt="听见有声桌面端实机界面：左侧导航与书源管理，右侧呈现《西游记》《三国演义》《红楼梦》精选推荐、继续收听卡片与底部播控胶囊"
+                width="1280"
+                height="800"
+              />
+            </div>
+
+            <div class="stage-phone">
+              <img
+                id="hero-phone-img"
+                src="./assets/screens/iphone-home.png"
+                alt="听见有声 iPhone 实机界面：继续收听《西游记》与古典名著书架"
+                width="840"
+                height="1826"
+              />
+            </div>
+
+            <div class="stage-watch">
+              <img
+                src="./assets/screens/watch-nowplaying.png"
+                alt="听见有声 Apple Watch 实机界面：正在播放《西游记》第七回，支持快退 15 秒、快进 30 秒与定时停止"
+                width="416"
+                height="496"
+              />
+            </div>
+          </div>
+
+          <!-- Interactive Tactile Listening Capsule -->
+          <div class="listening-capsule" id="listening-capsule" aria-label="互动播控胶囊演示">
+            <div class="capsule-track">
+              <img class="capsule-cover" src="./assets/covers/xiyouji.jpg" alt="西游记封面" width="48" height="48" />
+              <div class="capsule-meta">
+                <div class="capsule-title-row">
+                  <span class="capsule-book">西游记</span>
+                  <span class="capsule-device-tag" id="capsule-device-tag">Mac / Windows</span>
+                </div>
+                <div class="capsule-ep">第七回 · 八卦炉中逃大圣 五行山下定心猿</div>
+              </div>
+            </div>
+
+            <div class="capsule-center">
+              <div class="capsule-controls">
+                <button type="button" class="cap-btn" id="cap-speed" aria-label="切换播放倍速">1.25×</button>
+                <button type="button" class="cap-btn" id="cap-back" aria-label="快退 15 秒">-15s</button>
+                <button type="button" class="cap-btn cap-btn--play" id="cap-play" aria-label="播放演示" aria-pressed="false">
+                  <svg id="cap-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="6,4 20,12 6,20"></polygon>
+                  </svg>
+                </button>
+                <button type="button" class="cap-btn" id="cap-fwd" aria-label="快进 30 秒">+30s</button>
+                <button type="button" class="cap-btn" id="cap-skip-silence" aria-pressed="true" aria-label="切换智能跳过空白">跳空白</button>
+              </div>
+              <div class="capsule-scrubber-row">
+                <span id="cap-elapsed">12:22</span>
+                <button type="button" class="capsule-scrubber" id="cap-scrubber" aria-label="拖动或点击调整播放进度演示">
+                  <span class="scrubber-track">
+                    <span class="scrubber-fill" id="cap-fill"></span>
+                  </span>
+                </button>
+                <span id="cap-remain">-20:50</span>
+              </div>
+            </div>
+
+            <div class="capsule-right">
+              <button type="button" class="cap-btn" id="cap-intro" aria-pressed="true" aria-label="切换片头片尾跳过设置">头30s/尾20s</button>
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="hero-footnote">
+          页面展示均为客户端实机运行截图；示例内容采用《西游记》《三国演义》《红楼梦》等公共领域经典文本。听见有声为纯粹个人播放器，不提供任何音频资源。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 1: All-Platform Real Device Gallery -->
+    <section class="section" id="platforms">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <p class="section-kicker">ALL PLATFORMS · 全端实机画面</p>
+          <h2 class="section-title">每一块屏幕，都像系统原生自带</h2>
+          <p class="section-desc">
+            拒绝把手机页面简单拉伸到平板、桌面或电视。按设备尺度重排信息层级，同时保持完全一致的听书直觉与单调递增进度保护。
+          </p>
+        </div>
+
+        <div class="gallery-tabs" role="tablist" aria-label="切换查看各平台实机截图">
+          <button type="button" class="device-tab" role="tab" aria-selected="true" data-device="iphone">iPhone</button>
+          <button type="button" class="device-tab" role="tab" aria-selected="false" data-device="ipad">iPad</button>
+          <button type="button" class="device-tab" role="tab" aria-selected="false" data-device="desktop">桌面端</button>
+          <button type="button" class="device-tab" role="tab" aria-selected="false" data-device="detail">专辑详情</button>
+          <button type="button" class="device-tab" role="tab" aria-selected="false" data-device="player">沉浸播放</button>
+          <button type="button" class="device-tab" role="tab" aria-selected="false" data-device="tv">Apple TV</button>
+          <button type="button" class="device-tab" role="tab" aria-selected="false" data-device="watch">Apple Watch</button>
+        </div>
+
+        <div class="gallery-stage" role="tabpanel" aria-live="polite">
+          <div class="device-frame-host" id="device-frame-host">
+            <div class="real-phones-pair">
+              <div class="real-phone-frame">
+                <img src="./assets/screens/iphone-home.png" alt="iPhone 浅色模式实机截图：听见首页与继续收听《西游记》" width="840" height="1826" loading="lazy" />
+              </div>
+              <div class="real-phone-frame real-phone-frame--secondary">
+                <img src="./assets/screens/iphone-dark.png" alt="iPhone 深色模式实机截图：夜间沉浸式听见首页" width="840" height="1826" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-copy">
+            <span class="stage-device-eyebrow" id="stage-device-eyebrow">iOS · iPhone</span>
+            <h3 class="stage-device-title" id="stage-device-title">浅色通透，夜间沉静</h3>
+            <p class="stage-device-desc" id="stage-device-desc">
+              单手即可浏览继续收听大卡与古典名著书架；夜间模式贴合 OLED 纯黑背景，熄灯睡前收听柔和不刺眼。
+            </p>
+            <ul class="stage-bullets" id="stage-device-bullets">
+              <li>完整支持锁屏、灵动岛、桌面小组件与 CarPlay 车载播控</li>
+              <li>单集或整本离线缓存，地铁通勤与飞行模式顺畅续听</li>
+              <li>内置局域网 Wi-Fi 传书与本地音频目录导入</li>
+              <li>支持在手机端远程管理 Apple Watch 缓存与直连偏好</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Compatible Protocols Explorer -->
+    <section class="section section--band" id="providers">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">MULTI-PROTOCOL · 多源协议兼容</p>
+          <h2 class="section-title">接住你现有的个人有声库，尊重原本的目录语义</h2>
+          <p class="section-desc">
+            五类主流自建服务与本地书库共用清晰的播放体验，同时通过能力适配严格保留各自的数据结构——官方分类归官方分类，用户书单归我的书单，媒体库归管理范围。
+          </p>
+        </div>
+
+        <div class="provider-grid">
+          <div class="provider-tabs" role="tablist" aria-label="支持的服务器与音频来源">
+            <button type="button" class="provider-tab" role="tab" aria-selected="true" data-provider="audiodown">
+              <img class="provider-logo" src="./assets/audiodown.png" alt="" width="38" height="38" loading="lazy" />
+              <span class="provider-tab-text">
+                <span class="provider-tab-name">AudioDown</span>
+                <span class="provider-tab-tag">精选 · 榜单 · 分段选集</span>
+              </span>
+            </button>
+
+            <button type="button" class="provider-tab" role="tab" aria-selected="false" data-provider="audiobookshelf">
+              <img class="provider-logo" src="./assets/audiobookshelf.png" alt="" width="38" height="38" loading="lazy" />
+              <span class="provider-tab-text">
+                <span class="provider-tab-name">Audiobookshelf</span>
+                <span class="provider-tab-tag">媒体库 · 系列合集 · 章节流</span>
+              </span>
+            </button>
+
+            <button type="button" class="provider-tab" role="tab" aria-selected="false" data-provider="emby">
+              <img class="provider-logo" src="./assets/emby.png" alt="" width="38" height="38" loading="lazy" />
+              <span class="provider-tab-text">
+                <span class="provider-tab-name">Emby</span>
+                <span class="provider-tab-tag">有声书媒体库 · 文件夹树</span>
+              </span>
+            </button>
+
+            <button type="button" class="provider-tab" role="tab" aria-selected="false" data-provider="leelaa">
+              <img class="provider-logo" src="./assets/leelaa.jpg" alt="" width="38" height="38" loading="lazy" />
+              <span class="provider-tab-text">
+                <span class="provider-tab-name">LEELAA</span>
+                <span class="provider-tab-tag">官方服务端分类 · 精选推荐</span>
+              </span>
+            </button>
+
+            <button type="button" class="provider-tab" role="tab" aria-selected="false" data-provider="tingreader">
+              <img class="provider-logo" src="./assets/tingreader.png" alt="" width="38" height="38" loading="lazy" />
+              <span class="provider-tab-text">
+                <span class="provider-tab-name">TingReader</span>
+                <span class="provider-tab-tag">我的书单 · 番外完整章节</span>
+              </span>
+            </button>
+
+            <button type="button" class="provider-tab" role="tab" aria-selected="false" data-provider="local">
+              <span class="provider-logo provider-logo--local" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </span>
+              <span class="provider-tab-text">
+                <span class="provider-tab-name">本地音频库</span>
+                <span class="provider-tab-tag">文件夹导入 · 局域网 Wi-Fi 传书</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="provider-panel" id="provider-panel" role="tabpanel" aria-live="polite">
+            <div class="provider-panel-head">
+              <div class="provider-panel-identity">
+                <img id="provider-panel-img" src="./assets/audiodown.png" alt="AudioDown 图标" width="48" height="48" />
+                <div>
+                  <h3 class="provider-panel-title" id="provider-panel-title">AudioDown</h3>
+                  <p class="provider-panel-mode" id="provider-panel-mode">兼容连接 · 多节点自动容灾与进度共享</p>
+                </div>
+              </div>
+              <span class="provider-badge" id="provider-panel-badge">Open API</span>
+            </div>
+
+            <div class="semantic-map" id="provider-semantic-map" aria-label="数据语义映射">
+              <span class="semantic-map-label">内容结构映射</span>
+              <span class="semantic-chip">精选与榜单</span>
+              <span class="semantic-chip">分类频道</span>
+              <span class="semantic-chip">百集分页选集</span>
+              <span class="semantic-chip">多节点容灾</span>
+            </div>
+
+            <p class="provider-summary" id="provider-panel-summary">
+              完整承接听见推荐、排行榜、分类频道与跨源搜索。针对数千集长篇专辑采用百集按页加载与本地章节缓存，点开书架即可精准定位到当前收听集数。
+            </p>
+
+            <ul class="capability-list" id="provider-panel-caps">
+              <li class="capability-item">
+                <svg class="capability-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>按页按需加载长篇章节，支持搜集名、集号与正倒序切换</span>
+              </li>
+              <li class="capability-item">
+                <svg class="capability-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>多台 AudioDown 服务器共享收听记录，单服不可用自动切换</span>
+              </li>
+              <li class="capability-item">
+                <svg class="capability-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>支持按分段或整本加入本机离线队列，弱网通勤稳播</span>
+              </li>
+              <li class="capability-item">
+                <svg class="capability-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>智能识别正篇与番外编号，保持清晰简洁的章节标题</span>
+              </li>
+            </ul>
+
+            <div class="provider-links" id="provider-panel-links">
+              <span class="provider-links-label">项目地址</span>
+              <a class="provider-link-pill" href="https://hub.docker.com/r/tafebboe/audiodown" target="_blank" rel="noopener noreferrer">
+                <span>Docker Hub</span>
+                <span class="provider-link-host">hub.docker.com/r/tafebboe/audiodown</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
+            </div>
+
+            <div class="provider-note" id="provider-panel-note">
+              说明：仅作为兼容客户端连接用户自行部署或已获授权的 AudioDown 服务；配置多台实例时会自动复用当前主服缓存。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Long-Form Listening Craft -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">LISTENING CRAFT · 专为长音频打磨</p>
+          <h2 class="section-title">动辄数百小时的有声书，好不好用全看细节</h2>
+          <p class="section-desc">
+            围绕长篇连载与评书听感标定每一项声音与交互控制：压缩冗余空白而不破坏播讲人的呼吸节奏，每部书记住自己的专属习惯。
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <!-- Card A: Interactive Silence-Skip Waveform -->
+          <article class="craft-card craft-card--wide">
+            <div>
+              <span class="craft-tag">AUDIO ENHANCEMENT · 听感优化</span>
+              <h3 class="craft-title">智能跳过长空白，保留播讲人的自然换气</h3>
+              <p class="craft-desc">
+                专门针对评书与有声书语流调校阈值：仅加速略过冗长的无声停顿，完整保留语句间的自然短换气；配合人声清晰增强与 <span class="mono-num">0.75×–3.0×</span> 精细倍速，久听依然舒适耐听。
+              </p>
+            </div>
+
+            <div class="waveform-demo is-skipped" id="waveform-demo">
+              <div class="waveform-demo-head">
+                <div class="waveform-toggle" role="group" aria-label="切换波形对比模式">
+                  <button type="button" class="wf-mode-btn" data-wf="raw" aria-pressed="false">原始音轨</button>
+                  <button type="button" class="wf-mode-btn" data-wf="skipped" aria-pressed="true">开启跳过长空白</button>
+                </div>
+                <span class="waveform-saving" id="wf-saving-label">本集节省 2 分 18 秒空白 · 保留自然换气</span>
+              </div>
+
+              <div class="waveform-bars" id="waveform-bars" aria-hidden="true"></div>
+
+              <div class="waveform-legend">
+                <span class="wf-legend-item"><span class="wf-dot wf-dot--speech"></span>正常朗读语流</span>
+                <span class="wf-legend-item"><span class="wf-dot wf-dot--breath"></span>保留的自然换气</span>
+                <span class="wf-legend-item"><span class="wf-dot wf-dot--dead"></span>被压缩的冗长空白</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card B: Per-Book Memory & Sleep Timer -->
+          <article class="craft-card craft-card--narrow">
+            <div>
+              <span class="craft-tag">PER-BOOK · 单书记忆</span>
+              <h3 class="craft-title">片头片尾、倍速与睡前定时</h3>
+              <p class="craft-desc">
+                每部有声书独立记忆跳过片头/片尾秒数与默认倍速，自动同步到所有设备。睡前可设倒计时或「本集结束后停止」，结束前柔和淡出音量；久停恢复播放自动智能回退几秒，帮你接回上下文。
+              </p>
+            </div>
+            <div class="chip-group">
+              <span class="feature-chip">片头 <code>+30s</code></span>
+              <span class="feature-chip">片尾 <code>-20s</code></span>
+              <span class="feature-chip">单书专属倍速</span>
+              <span class="feature-chip">本集播完停止</span>
+              <span class="feature-chip">结束柔和淡出</span>
+              <span class="feature-chip">久停智能回退</span>
+            </div>
+          </article>
+
+          <!-- Card C: Offline & Local Wi-Fi -->
+          <article class="craft-card craft-card--narrow">
+            <div>
+              <span class="craft-tag">OFFLINE &amp; LOCAL · 本地书库</span>
+              <h3 class="craft-title">离线缓存与局域网 Wi-Fi 传书</h3>
+              <p class="craft-desc">
+                支持从文件夹批量导入主流音频格式，自动解析 M4B 内嵌章节并按自然集号排序（第 2 集永远在第 10 集之前），绝不改写你的原始音频文件；在线书目亦可按集或整本离线缓存。
+              </p>
+            </div>
+            <div class="chip-group">
+              <span class="feature-chip"><code>M4B</code> 内嵌章节</span>
+              <span class="feature-chip"><code>FLAC / OPUS</code></span>
+              <span class="feature-chip"><code>MP3 / M4A / WAV</code></span>
+              <span class="feature-chip">局域网 Wi-Fi 传书</span>
+              <span class="feature-chip">离线稳播队列</span>
+            </div>
+          </article>
+
+          <!-- Card D: Bookmarks, Goal Ring, Heatmap & On-Device Captions -->
+          <article class="craft-card craft-card--wide">
+            <div>
+              <span class="craft-tag">HABITS &amp; CAPTIONS · 记录与端侧 AI</span>
+              <h3 class="craft-title">时间点书签、收听目标与端侧本地字幕</h3>
+              <p class="craft-desc">
+                听到精彩段落一键记下时间点与笔记，跨端秒级回跳；每日收听目标环与年度热力图忠实记录陪伴时长；iOS 端还支持可选的端侧 AI 语音转写字幕，全流程仅在设备本地运行，不上传任何音频。
+              </p>
+            </div>
+
+            <div class="telemetry-panel" aria-label="今日收听目标与年度收听热力图示意">
+              <div class="goal-ring-box">
+                <div class="goal-ring">
+                  <svg viewBox="0 0 56 56" aria-hidden="true">
+                    <circle class="goal-ring-bg" cx="28" cy="28" r="22"></circle>
+                    <circle class="goal-ring-fg" cx="28" cy="28" r="22"></circle>
+                  </svg>
+                  <span class="goal-ring-val">24</span>
+                </div>
+                <div class="goal-ring-copy">
+                  <strong>今日收听目标</strong>
+                  <span>已完成 24 / 30 分钟</span>
+                </div>
+              </div>
+
+              <div class="heatmap-wrap">
+                <div class="heatmap-head">
+                  <span>收听记录热力图</span>
+                  <span class="mono-num">连续收听 18 天</span>
+                </div>
+                <div class="heatmap-grid" id="listening-heatmap" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="classic-covers-strip" aria-label="六部公共领域古典名著示例封面">
+              <div class="classic-cover-item">
+                <img src="./assets/covers/xiyouji.jpg" alt="西游记封面" width="120" height="120" loading="lazy" />
+                <span>西游记</span>
+              </div>
+              <div class="classic-cover-item">
+                <img src="./assets/covers/sanguo.jpg" alt="三国演义封面" width="120" height="120" loading="lazy" />
+                <span>三国演义</span>
+              </div>
+              <div class="classic-cover-item">
+                <img src="./assets/covers/honglou.jpg" alt="红楼梦封面" width="120" height="120" loading="lazy" />
+                <span>红楼梦</span>
+              </div>
+              <div class="classic-cover-item">
+                <img src="./assets/covers/shuihu.jpg" alt="水浒传封面" width="120" height="120" loading="lazy" />
+                <span>水浒传</span>
+              </div>
+              <div class="classic-cover-item">
+                <img src="./assets/covers/liaozhai.jpg" alt="聊斋志异封面" width="120" height="120" loading="lazy" />
+                <span>聊斋志异</span>
+              </div>
+              <div class="classic-cover-item">
+                <img src="./assets/covers/shishuo.jpg" alt="世说新语封面" width="120" height="120" loading="lazy" />
+                <span>世说新语</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Dual-Track Private Sync & Privacy -->
+    <section class="section section--band" id="sync">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">PRIVATE SYNC · 双轨跨端同步</p>
+          <h2 class="section-title">iCloud 照看 Apple 全家桶，WebDAV 加密打通全平台</h2>
+          <p class="section-desc">
+            无需注册第三方账号，没有中心化服务器收集你的听书足迹。两种同步通道彼此独立、数据格式互通，全部保存在你自己掌控的私有空间中。
+          </p>
+        </div>
+
+        <div class="sync-grid">
+          <article class="sync-card">
+            <div>
+              <div class="sync-card-head">
+                <h3 class="sync-card-title">Apple 原生 iCloud 同步</h3>
+                <span class="provider-badge">CloudKit 私有库</span>
+              </div>
+              <p class="sync-card-desc">
+                在 iPhone、iPad、Mac、Apple Watch 与 Apple TV 之间自动同步播放进度、书架收藏、时间戳书签、单书片头片尾规则与收听记录。严格执行单调进度保护，避免旧设备上线覆盖较新收听位置。
+              </p>
+            </div>
+            <div class="chip-group">
+              <span class="feature-chip">播放进度</span>
+              <span class="feature-chip">书架收藏</span>
+              <span class="feature-chip">单书书签</span>
+              <span class="feature-chip">片头片尾规则</span>
+              <span class="feature-chip">收听统计</span>
+            </div>
+          </article>
+
+          <article class="sync-card">
+            <div>
+              <div class="sync-card-head">
+                <h3 class="sync-card-title">跨平台 WebDAV 加密同步</h3>
+                <span class="provider-badge">v1 · AES-GCM</span>
+              </div>
+              <p class="sync-card-desc">
+                兼容坚果云、Nextcloud、群晖 / 飞牛 NAS 等任意标准 WebDAV 目录，无缝打通 iOS、macOS、tvOS、Windows 与 Android。支持端到端加密（口令不出本机），按设备隔离快照并无损时间戳合并。
+              </p>
+            </div>
+            <div class="chip-group">
+              <span class="feature-chip">iOS ↔ Android</span>
+              <span class="feature-chip">Mac ↔ Windows</span>
+              <span class="feature-chip">AES-GCM 密文</span>
+              <span class="feature-chip">零中心服务器</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="privacy-strip">
+          <div class="privacy-pillar">
+            <h3>凭据仅存于系统安全存储</h3>
+            <p>服务器密码、Token 与 WebDAV 口令保存在 Apple 钥匙串或 Windows DPAPI 中，绝不以明文写入同步快照。</p>
+          </div>
+          <div class="privacy-pillar">
+            <h3>绝不上传本机路径与音频</h3>
+            <p>同步数据只包含轻量的进度、书签与逻辑书目身份，永远不会上传你的本地音频实体或私有文件路径。</p>
+          </div>
+          <div class="privacy-pillar">
+            <h3>无广告，无第三方统计追踪</h3>
+            <p>没有开屏广告与行为分析 SDK。客户端仅在你主动添加的个人服务器与自管同步空间之间直接通信。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Download Hub & Community -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <p class="section-kicker">GET STARTED · 获取客户端</p>
+          <h2 class="section-title">选择你的设备，现在就开始安静收听</h2>
+          <p class="section-desc">
+            Apple 全家桶通过 App Store 统一分发；Windows 桌面版与 Android 客户端通过 GitHub Releases 发布独立安装包，配合 WebDAV 加密同步即可全平台无缝互通。
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card download-card--featured">
+            <div>
+              <div class="download-platform">
+                <h3>Apple 全家桶</h3>
+                <span class="download-ver">App Store</span>
+              </div>
+              <p class="download-meta">
+                一次获取，覆盖 iPhone、iPad、Mac、Apple Watch 与 Apple TV。原生支持 iCloud 私有同步、CarPlay 车载、锁屏小组件与 WebDAV 跨端同步。
+              </p>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-stage-light" href="https://apps.apple.com/app/id6770381502" target="_blank" rel="noopener noreferrer">前往 App Store 下载</a>
+              <p class="download-subnote">Apple ID 6770381502 · 支持 iOS / iPadOS / macOS / watchOS / tvOS</p>
+            </div>
+          </article>
+
+          <article class="download-card">
+            <div>
+              <div class="download-platform">
+                <h3>Windows 桌面版</h3>
+                <span class="download-ver">x64 · 绿色解压版</span>
+              </div>
+              <p class="download-meta">
+                免安装绿色桌面客户端，延续 Apple 播客式清晰层级。支持系统托盘驻留、迷你悬浮置顶小窗、媒体快捷键、DPAPI 凭据加密与 WebDAV v1 加密同步。
+              </p>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-primary" href="https://github.com/SeanT9999/tjys-website/releases" target="_blank" rel="noopener noreferrer">前往 GitHub Releases 获取</a>
+              <p class="download-subnote">Windows 10 / 11 (64 位) · 安装包与 SHA-256 校验值随 Releases 发布，也可加入 QQ 群获取测试版</p>
+            </div>
+          </article>
+
+          <article class="download-card">
+            <div>
+              <div class="download-platform">
+                <h3>Android 客户端</h3>
+                <span class="download-ver">APK · 原生体验</span>
+              </div>
+              <p class="download-meta">
+                原生 Android 播放器，支持 AudioDown、Audiobookshelf、Emby、LEELAA、TingReader 与本地音频导入，通过 WebDAV 加密通道与 iOS / Mac / Windows 互通进度。
+              </p>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-secondary" href="https://github.com/SeanT9999/tjys-website/releases" target="_blank" rel="noopener noreferrer">前往 GitHub Releases 获取</a>
+              <a class="btn btn-secondary btn-sm" href="./support.html#webdav">查看跨端 WebDAV 配置说明</a>
+              <p class="download-subnote">Android 8.0 及以上 · 公开版将随 Releases 同步更新，欢迎进群交流</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="community-bar" id="community">
+          <div class="community-copy">
+            <span class="community-kicker">COMMUNITY · 用户交流与反馈</span>
+            <h3>加入听见有声 QQ 交流群</h3>
+            <p>交流自建有声服务器接入经验、跨端 WebDAV 加密同步配置、新版本测试体验与功能建议。</p>
+          </div>
+          <div class="community-actions">
+            <div class="qq-badge">
+              <span class="qq-label">QQ 群号</span>
+              <span class="qq-number">948498914</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm copy-btn" data-copy="948498914">复制群号</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-link" href="./index.html">
+            <img class="brand-icon" src="./assets/app.png" alt="听见有声图标" width="34" height="34" />
+            <span class="brand-wordmark">
+              <span class="brand-name">听见有声</span>
+              <span class="brand-domain">tjys.uyued.com</span>
+            </span>
+          </a>
+          <p class="footer-brand-note">
+            听见有声是一款纯粹的个人有声书与长音频播放客户端，不提供、不存储、不分发任何音频内容资源。页面展示画面均来自客户端实机运行截图，示例书目《西游记》《三国演义》《红楼梦》等为公共领域无版权经典文本；文中提及的第三方开源或个人服务端仅表示协议兼容连接关系。
+          </p>
+        </div>
+
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h3>产品</h3>
+            <ul>
+              <li><a href="#platforms">全端实机</a></li>
+              <li><a href="#providers">兼容服务</a></li>
+              <li><a href="#craft">长音频特性</a></li>
+              <li><a href="#download">全平台获取</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>文档与支持</h3>
+            <ul>
+              <li><a href="./support.html">服务器连接指南</a></li>
+              <li><a href="./support.html#webdav">WebDAV 同步说明</a></li>
+              <li><a href="./support.html#faq">常见问题</a></li>
+              <li><a href="#community">QQ 交流群：948498914</a></li>
+              <li><a href="./privacy.html">隐私政策</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 听见有声 · tjys.uyued.com</span>
+        <span>专注个人有声库 · 安静收听每一集</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
